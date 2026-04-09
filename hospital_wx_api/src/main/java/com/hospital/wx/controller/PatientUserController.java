@@ -16,6 +16,7 @@ import javax.validation.Valid;
 import java.util.HashMap;
 import java.util.Map;
 
+
 /**
  * 患者用户登录Controller
  * */
@@ -51,7 +52,7 @@ public class PatientUserController {
             // 记录异常日志
             log.error("登录或注册过程中发生异常", e);
             // 返回通用错误响应，给前端提示
-            return CommonResult.failed(WxErrorCode.LOGIN_OR_REGISTER_FAILED);
+            return CommonResult.failed(WxErrorCode.LOGIN_OR_REGISTER_FAILED); //返回
         }
     }
 
@@ -59,6 +60,7 @@ public class PatientUserController {
     @Operation(summary = "查询患者信息")
     public CommonResult selectUserInfo() {
         int userId = StpUtil.getLoginIdAsInt();
+        int a =0;
         HashMap map = patientUserService.selectUserInfoById(userId);
         return CommonResult.ok().put(CommonResult.RETURN_RESULT, map);
     }
